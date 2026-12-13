@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Joy-Con ピアノ</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  .piano { position: relative; display: inline-flex; height: 140px; margin: 12px 0; border: 1px solid #000; }
+  .w { width: 38px; height: 140px; background: #fff; border-right: 1px solid #000; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; box-sizing: border-box; cursor: pointer; z-index: 1; font-size: 11px; user-select: none; }
+  .w:last-child { border-right: none; }
+  .w.on { background: #ccc; }
+  .b { position: absolute; width: 24px; height: 86px; background: #000; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 5px; box-sizing: border-box; cursor: pointer; z-index: 2; font-size: 10px; user-select: none; }
+  .b.on { background: #666; }
+</style>
+</head>
+<body>
+  <p><a href="./">← ジョイコン のプロジェクトへ戻る</a></p>
+  <h1>Joy-Con(R) ピアノ</h1>
+
+  <p>
+    <button id="cBtn" onclick="connect()">Joy-Con接続</button>
+    状態: <b id="st">未接続</b> /
+    バッテリー: <b id="bat">--</b> /
+    色: <span id="jcBody" style="display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:middle;"></span> <b id="col">--</b>
+  </p>
+
+  <p>
+    持続時間: <input type="range" id="dur" min="50" max="1500" value="300" oninput="dv.textContent=this.value+'ms'"> <b id="dv">300ms</b>
+  </p>
+
+  <div class="piano" id="piano"></div>
+
+<script>
+let dev, pkt=0, tmr, relTmr, wIdx=0;
+const keys=[
+  ['ド',262,'a',0],['#',277,'w',1],['レ',294,'s',0],['#',311,'e',1],['ミ',330,'d',0],['ファ',349,'f',0],['#',370,'t',1],['ソ',392,'g',0],['#',415,'y',1],['ラ',440,'h',0],['#',466,'u',1],['シ',494,'j',0],
+  ['ド',523,'k',0],['#',554,'o',1],['レ',587,'l',0],['#',622,'p',1],['ミ',659,';',0],['ファ',698,':',0],['#',740,'[',1],['ソ',784,']',0],['#',831,'\\',1],['ラ',880,'z',0],['#',932,'x',1],['シ',988,'c',0],['ド',1047,'v',0]
+];
+const map={};
+keys.forEach(([n,f,k,isB])=>{
+  const d=document.createElement('div'); d.className=isB?'b':'w'; d.dataset.f=f;
+  d.innerHTML=`<b>${n}</b><span>${k.toUpperCase()}</span>`;
+  if(isB) d.style.left=(wIdx*38 - 12)+'px'; else wIdx++;
+  d.onmousedown=()=>{play(f,d);clearTimeout(relTmr);relTmr=setTimeout(()=>stop(),+dur.value);};
+  piano.appendChild(d); map[k]={f,d};
+});
+onkeydown=e=>{const m=map[e.key.toLowerCase()];if(m&&!e.repeat){clearTimeout(relTmr);play(m.f,m.d);}};
+onkeyup=e=>{const m=map[e.key.toLowerCase()];if(m)stop();};
+const hex=b=>'#'+[...b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+const batMap={4:'フル(100%)',3:'多め(75%)',2:'半分(50%)',1:'少ない(25%)',0:'空(要充電)'};
+async function connect(){
+  [dev]=await navigator.hid.requestDevice({filters:[{vendorId:0x057e,productId:0x2007}]});
+  await dev.open();
+  dev.oninputreport=e=>{
+    const d=e.data;
+    if(e.reportId===0x30||e.reportId===0x21){
+      const b=d.getUint8(1)>>4, chg=(b&1)?'(充電中)':'', lv=b>>1;
+      bat.textContent=(batMap[lv]||'不明')+chg;
+    }
+    if(e.reportId===0x21&&d.getUint8(13)===0x10){
+      const bodyC=hex([d.getUint8(19),d.getUint8(20),d.getUint8(21)]);
+      const btnC=hex([d.getUint8(22),d.getUint8(23),d.getUint8(24)]);
+      jcBody.style.background=bodyC;
+      col.textContent=`本体:${bodyC} / ボタン:${btnC}`;
+    }
+  };
+  await dev.sendReport(0x01,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64,0x03,0x30]));
+  await dev.sendReport(0x01,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64,0x48,1]));
+  await dev.sendReport(0x01,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64,0x10,0x50,0x60,0x00,0x00,0x06]));
+  st.textContent='接続OK';
+}
+function rumble(f,a){
+  if(!dev)return;
+  if(!a)return dev.sendReport(0x10,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64]));
+  const ef=Math.round(Math.log2(f/10)*32), hf=(ef-0x60)*4, lf=ef-0x40, ea=Math.round(Math.log2(0.65*8.7)*32);
+  const r=[hf&255,((hf>>8)&255)+ea*2,lf+((Math.round(ea/2)+64)>>8),(Math.round(ea/2)+64)&255];
+  dev.sendReport(0x10,new Uint8Array([pkt++&15,...r,...r]));
+}
+function play(f,el){
+  stop();
+  if(el) el.classList.add('on');
+  rumble(f,1); tmr=setInterval(()=>rumble(f,1),45);
+}
+function stop(){clearInterval(tmr);document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));rumble(0,0);}
+</script>
+</body>
+</html>
