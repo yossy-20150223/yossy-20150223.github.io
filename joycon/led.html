@@ -7,16 +7,16 @@
 <style>
   *{box-sizing:border-box}
   body{background:#3a6ea5;font-family:"MS PGothic",Tahoma,sans-serif;margin:0;height:100vh;overflow:hidden;user-select:none}
-  .win{position:absolute;top:36px;left:calc(50% - 240px);width:92%;max-width:480px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
+  .win{position:absolute;top:36px;left:calc(50% - 250px);width:94%;max-width:500px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
   .win.max{top:0!important;left:0!important;width:100%!important;max-width:100%!important;height:calc(100vh - 30px)!important;border-radius:0}
   .title{background:linear-gradient(180deg,#0997ff,#0053ee 15%,#0050ee 85%,#06f);color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-shadow:1px 1px #000;cursor:move}
   .wbtns{display:flex;gap:3px}
   .wbtn{background:#0054e3;color:#fff;border:1px solid #fff;width:20px;height:20px;text-align:center;line-height:17px;border-radius:3px;font-size:12px;cursor:pointer;text-decoration:none}
   .wbtn.x{background:#d7432e}
   .body{padding:14px;font-size:12px;color:#000}
-  fieldset{border:1px solid #aca899;border-radius:4px;padding:12px;margin:0 0 12px}
+  fieldset{border:1px solid #aca899;border-radius:4px;padding:10px 12px;margin:0 0 12px}
   legend{color:#003399;font-weight:bold;padding:0 4px}
-  button{background:#ece9d8;border:2px outset #fff;padding:5px 12px;font-family:inherit;font-size:12px;cursor:pointer;margin:2px}
+  button{background:#ece9d8;border:2px outset #fff;padding:4px 12px;font-family:inherit;font-size:12px;cursor:pointer;margin:2px}
   button:active{border-style:inset}
   .leds{display:flex;gap:14px;margin-top:4px}
   .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
@@ -24,114 +24,67 @@
   .taskbar{position:fixed;bottom:0;left:0;width:100%;height:30px;background:linear-gradient(180deg,#3168d5,#4993e6 10%,#235cdc 20%,#1f52c9 90%,#1941a5);display:flex;align-items:center;justify-content:space-between;z-index:90}
   .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;text-shadow:1px 1px 1px #000}
   .t-tab{background:#1c4cb8;color:#fff;font-size:12px;padding:4px 12px;border-radius:3px;border:1px solid #5787eb;cursor:pointer;margin-left:8px}
-  .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 12px;display:flex;align-items:center}
+  .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 10px;display:flex;align-items:center;gap:8px}
+  .langbtn{background:#fff;color:#0054e3;border:none;border-radius:3px;font-weight:bold;font-size:11px;padding:2px 6px;cursor:pointer}
   .smenu{position:fixed;bottom:30px;left:0;width:220px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
   .smenu-h{background:linear-gradient(180deg,#0997ff,#0053ee);color:#fff;font-weight:bold;padding:8px 10px;font-size:13px}
   .sitem{display:block;padding:8px 10px;color:#000;text-decoration:none;font-size:12px}
   .sitem:hover{background:#2f71cd;color:#fff}
-  @media(max-width:520px){.win{left:4%}}
+  @media(max-width:540px){.win{left:3%}}
 </style>
 </head>
 <body>
-
 <div class="win" id="win">
   <div class="title" id="bar">
     <span>💡 Joy-Con(R) LED.exe</span>
-    <div class="wbtns">
-      <div class="wbtn" onclick="win.style.display='none'">_</div>
-      <div class="wbtn" onclick="win.classList.toggle('max')">□</div>
-      <a class="wbtn x" href="./" title="閉じる">×</a>
-    </div>
+    <div class="wbtns"><div class="wbtn" onclick="win.style.display='none'">_</div><div class="wbtn" onclick="win.classList.toggle('max')">□</div><a class="wbtn x" href="./">×</a></div>
   </div>
   <div class="body">
-    <fieldset>
-      <legend>デバイス接続</legend>
-      <button onclick="conn()">Joy-Con(R) 接続</button>
-      <span style="margin-left:10px">状態: <b id="st">未接続</b></span> /
-      <span>本体色: <span id="jcBody" style="display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:middle"></span> <b id="col">--</b></span>
+    <fieldset><legend data-t="dev">デバイス接続</legend>
+      <button onclick="conn()" data-t="conn">Joy-Con(R) 接続</button>
+      <span style="margin-left:8px"><span data-t="stl">状態</span>:<b id="st" data-t="stw">未接続</b></span> /
+      <span><span data-t="coll">色</span>:<span id="jcBody" style="display:inline-block;width:11px;height:11px;border:1px solid #000;vertical-align:middle"></span><b id="col">--</b></span>
     </fieldset>
-
-    <fieldset>
-      <legend>側面プレイヤーランプ (緑LED 1〜4)</legend>
+    <fieldset><legend data-t="pled">側面プレイヤーランプ (緑LED 1〜4)</legend>
       <div class="leds">
-        <label><input type="checkbox" id="p1" onchange="setPLed()"> ランプ 1</label>
-        <label><input type="checkbox" id="p2" onchange="setPLed()"> ランプ 2</label>
-        <label><input type="checkbox" id="p3" onchange="setPLed()"> ランプ 3</label>
-        <label><input type="checkbox" id="p4" onchange="setPLed()"> ランプ 4</label>
+        <label><input type="checkbox" id="p1" onchange="setPLed()"> LED 1</label>
+        <label><input type="checkbox" id="p2" onchange="setPLed()"> LED 2</label>
+        <label><input type="checkbox" id="p3" onchange="setPLed()"> LED 3</label>
+        <label><input type="checkbox" id="p4" onchange="setPLed()"> LED 4</label>
       </div>
     </fieldset>
-
-    <fieldset style="margin-bottom:0">
-      <legend>HOME お知らせランプ (青LED)</legend>
-      <div style="margin-bottom:8px">
-        <button onclick="setHLed(15,15,0)">常時点灯</button>
-        <button onclick="setHLed(15,2,12)">ホタル点滅</button>
-        <button onclick="setHLed(15,1,0)">高速点滅</button>
-        <button onclick="setHLed(0,0,0)">消灯</button>
+    <fieldset style="margin-bottom:0"><legend data-t="hled">HOME お知らせランプ (青LED)</legend>
+      <div style="margin-bottom:6px">
+        <button onclick="setHLed(15,15,0)" data-t="solid">常時点灯</button>
+        <button onclick="setHLed(15,2,12)" data-t="firefly">ホタル点滅</button>
+        <button onclick="setHLed(15,1,0)" data-t="blink">高速点滅</button>
+        <button onclick="setHLed(0,0,0)" data-t="off">消灯</button>
       </div>
-      <div class="row"><span>明るさ</span><input type="range" id="br" min="1" max="15" value="15" oninput="customLed()"></div>
-      <div class="row"><span>点滅間隔</span><input type="range" id="sp" min="1" max="15" value="4" oninput="customLed()"></div>
-      <div class="row"><span>フェード</span><input type="range" id="fd" min="0" max="15" value="2" oninput="customLed()"></div>
+      <div class="row"><span data-t="br">明るさ</span><input type="range" id="br" min="1" max="15" value="15" oninput="customLed()"></div>
+      <div class="row"><span data-t="sp">点滅間隔</span><input type="range" id="sp" min="1" max="15" value="4" oninput="customLed()"></div>
+      <div class="row"><span data-t="fd">フェード</span><input type="range" id="fd" min="0" max="15" value="2" oninput="customLed()"></div>
     </fieldset>
   </div>
 </div>
-
-<div class="smenu" id="smenu">
-  <div class="smenu-h">Windows XP</div>
-  <a class="sitem" href="./">📁 joycon フォルダへ戻る</a>
-  <a class="sitem" href="piano.html">🎹 Joy-Con ピアノ</a>
-  <a class="sitem" href="../">📁 プロジェクト一覧</a>
-</div>
-
+<div class="smenu" id="smenu"><div class="smenu-h">Windows XP</div><a class="sitem" href="./" data-t="back">📁 joycon フォルダへ戻る</a><a class="sitem" href="piano.html" data-t="piano">🎹 Joy-Con ピアノ</a><a class="sitem" href="../" data-t="top">📁 プロジェクト一覧</a></div>
 <div class="taskbar">
-  <div style="display:flex;align-items:center">
-    <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'">スタート</div>
-    <div class="t-tab" onclick="win.style.display='block'">💡 Joy-Con(R) LED</div>
-  </div>
-  <div class="tray" id="clk">00:00</div>
+  <div style="display:flex;align-items:center"><div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'" data-t="start">スタート</div><div class="t-tab" onclick="win.style.display='block'">💡 Joy-Con(R) LED</div></div>
+  <div class="tray"><button class="langbtn" onclick="toggleLang()">JP / EN</button><span id="clk">00:00</span></div>
 </div>
-
 <script>
-let dev,pkt=0;
-const slp=ms=>new Promise(r=>setTimeout(r,ms));
-const hex=b=>'#'+[...b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
-
-async function cmd(c,a){
-  if(!dev||!dev.opened)return;
-  const b=new Uint8Array(10+a.length);b[0]=pkt++&15;b.set([0,1,64,64,0,1,64,64],1);b[9]=c;b.set(a,10);
-  await dev.sendReport(1,b);await slp(50);
-}
-async function conn(){
-  [dev]=await navigator.hid.requestDevice({filters:[{vendorId:0x057e,productId:0x2007}]});
-  await dev.open();
-  dev.oninputreport=e=>{
-    const d=e.data;
-    if(e.reportId===0x21&&d.getUint8(13)===0x10){
-      const bodyC=hex([d.getUint8(19),d.getUint8(20),d.getUint8(21)]);
-      jcBody.style.background=bodyC;col.textContent=bodyC;
-    }
-  };
-  await cmd(0x03,[0x30]);
-  await cmd(0x10,[0x50,0x60,0x00,0x00,0x06]);
-  st.textContent='接続OK';
-}
-function setPLed(){
-  const mask=(p1.checked?1:0)|(p2.checked?2:0)|(p3.checked?4:0)|(p4.checked?8:0);
-  cmd(0x30,[mask]);
-}
-function setHLed(onI,dur,fade){
-  if(!onI)return cmd(0x38,[0,0]);
-  if(dur>=15)return cmd(0x38,[0x01,(onI<<4)|0x00]);
-  const f=Math.max(1,fade),b0=(2<<4)|f,b2=(onI<<4)|0,b3=(f<<4)|dur,b4=(f<<4)|dur;
-  cmd(0x38,[b0,0,b2,b3,b4]);
-}
+const dict={ja:{dev:'デバイス接続',conn:'Joy-Con(R) 接続',stl:'状態',stw:'未接続',sto:'接続OK',coll:'色',pled:'側面プレイヤーランプ (緑LED 1〜4)',hled:'HOME お知らせランプ (青LED)',solid:'常時点灯',firefly:'ホタル点滅',blink:'高速点滅',off:'消灯',br:'明るさ',sp:'点滅間隔',fd:'フェード',back:'📁 joycon フォルダへ戻る',piano:'🎹 Joy-Con ピアノ',top:'📁 プロジェクト一覧',start:'スタート'},en:{dev:'Device',conn:'Connect Joy-Con(R)',stl:'Status',stw:'Offline',sto:'Connected',coll:'Color',pled:'Player LEDs (Green 1-4)',hled:'HOME Button LED (Blue)',solid:'Solid On',firefly:'Firefly Fade',blink:'Fast Blink',off:'Turn Off',br:'Brightness',sp:'Interval',fd:'Fade',back:'📁 Back to joycon',piano:'🎹 Joy-Con Piano',top:'📁 All Projects',start:'start'}};
+let lang=navigator.language.startsWith('ja')?'ja':'en',ok=0,dev,pkt=0;
+function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>{if(e.id==='st'&&ok)return;e.textContent=dict[lang][e.dataset.t];});if(ok)st.textContent=dict[lang].sto;}
+function toggleLang(){lang=lang==='ja'?'en':'ja';applyLang();}
+applyLang();
+const slp=ms=>new Promise(r=>setTimeout(r,ms)),hex=b=>'#'+Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+async function cmd(s,a){if(!dev||!dev.opened)return;await dev.sendReport(1,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64,s].concat(a)));await slp(50);}
+async function conn(){try{[dev]=await navigator.hid.requestDevice({filters:[{vendorId:0x057e,productId:0x2007}]});if(!dev)return;await dev.open();dev.oninputreport=e=>{const d=e.data;if(e.reportId===0x21&&d.getUint8(13)===0x10){const c=hex([d.getUint8(19),d.getUint8(20),d.getUint8(21)]);jcBody.style.background=c;col.textContent=c;}};await cmd(3,[0x30]);await cmd(0x10,[0x50,0x60,0,0,6]);ok=1;st.textContent=dict[lang].sto;}catch(e){st.textContent=e.message;}}
+function setPLed(){cmd(0x30,[(p1.checked?1:0)|(p2.checked?2:0)|(p3.checked?4:0)|(p4.checked?8:0)]);}
+function setHLed(onI,dur,fade){if(!onI)return cmd(0x38,[0,0]);if(dur>=15)return cmd(0x38,[0x01,(onI<<4)|0x00]);const f=Math.max(1,fade),b0=(2<<4)|f,b2=(onI<<4)|0,b3=(f<<4)|dur,b4=(f<<4)|dur;cmd(0x38,[b0,0,b2,b3,b4]);}
 function customLed(){setHLed(+br.value,+sp.value,+fd.value);}
-
-let drag=false,ox=0,oy=0;
-bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;drag=true;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};
-onmousemove=e=>{if(!drag)return;win.style.left=(e.clientX-ox)+'px';win.style.top=(e.clientY-oy)+'px';};
-onmouseup=()=>drag=false;
-setInterval(()=>{const d=new Date();clk.textContent=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');},1000);
+let dg=0,ox=0,oy=0;bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;dg=1;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};onmousemove=e=>{if(dg){win.style.left=(e.clientX-ox)+'px';win.style.top=(e.clientY-oy)+'px';}};onmouseup=()=>dg=0;
+setInterval(()=>{const d=new Date();clk.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');},1000);
 </script>
 </body>
 </html>
