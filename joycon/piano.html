@@ -5,49 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joy-Con ピアノ</title>
 <style>
-  body { background: #ebebeb; color: #2d2d2d; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Meiryo, sans-serif; margin: 0; padding: 20px; text-align: center; user-select: none; }
-  .back { position: fixed; top: 16px; left: 16px; background: #fff; color: #2d2d2d; text-decoration: none; font-size: 14px; font-weight: bold; padding: 8px 14px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .back:hover { background: #2d2d2d; color: #fff; }
-  .console { display: inline-block; background: #fff; padding: 24px 30px; margin-top: 30px; border-radius: 24px; border-left: 18px solid #0ab9e6; border-right: 18px solid #ff3c28; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 100%; box-sizing: border-box; }
-  h1 { font-size: 1.5rem; margin: 0 0 16px; }
-  .bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; background: #f5f5f5; padding: 10px 16px; border-radius: 12px; font-size: 14px; margin-bottom: 14px; }
-  #cBtn { background: #ff3c28; color: #fff; border: none; padding: 8px 18px; border-radius: 20px; font-weight: bold; font-size: 14px; cursor: pointer; }
-  #cBtn:hover { opacity: 0.88; }
-  .sliders { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; font-size: 14px; margin-bottom: 16px; }
-  .piano-wrap { overflow-x: auto; padding-bottom: 4px; }
-  .piano { position: relative; display: inline-flex; height: 150px; background: #2d2d2d; padding: 6px; border-radius: 10px; }
-  .w { width: 38px; height: 150px; background: #fff; border-right: 1px solid #d0d0d0; border-radius: 0 0 6px 6px; color: #333; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; box-sizing: border-box; cursor: pointer; z-index: 1; font-size: 11px; transition: background 0.06s; }
-  .w:last-child { border-right: none; }
-  .w.on { background: #0ab9e6; color: #fff; }
-  .b { position: absolute; width: 24px; height: 92px; background: #2d2d2d; border: 1px solid #111; border-radius: 0 0 5px 5px; color: #ccc; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; box-sizing: border-box; cursor: pointer; z-index: 2; font-size: 10px; box-shadow: 0 3px 5px rgba(0,0,0,0.3); transition: background 0.06s; }
-  .b.on { background: #ff3c28; color: #fff; }
+  *{box-sizing:border-box}
+  body{background:#3a6ea5;font-family:"MS PGothic",Tahoma,sans-serif;margin:0;height:100vh;overflow:hidden;user-select:none}
+  .win{position:absolute;top:24px;left:calc(50% - 350px);width:94%;max-width:700px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
+  .win.max{top:0!important;left:0!important;width:100%!important;max-width:100%!important;height:calc(100vh - 30px)!important;border-radius:0}
+  .title{background:linear-gradient(180deg,#0997ff,#0053ee 15%,#0050ee 85%,#06f);color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-shadow:1px 1px #000;cursor:move}
+  .wbtns{display:flex;gap:3px}
+  .wbtn{background:#0054e3;color:#fff;border:1px solid #fff;width:20px;height:20px;text-align:center;line-height:17px;border-radius:3px;font-size:12px;cursor:pointer;text-decoration:none}
+  .wbtn.x{background:#d7432e}
+  .body{padding:14px;font-size:12px;color:#000}
+  fieldset{border:1px solid #aca899;border-radius:4px;padding:10px;margin:0 0 12px}
+  legend{color:#003399;font-weight:bold;padding:0 4px}
+  button{background:#ece9d8;border:2px outset #fff;padding:4px 12px;font-family:inherit;font-size:12px;cursor:pointer}
+  button:active{border-style:inset}
+  .piano-wrap{overflow-x:auto;background:#808080;padding:6px;border:2px inset #fff;text-align:center}
+  .piano{position:relative;display:inline-flex;height:140px;background:#000}
+  .w{width:36px;height:140px;background:#fff;border:1px solid #666;color:#000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:6px;cursor:pointer;z-index:1;font-size:11px}
+  .w.on{background:#316ac5;color:#fff}
+  .b{position:absolute;width:22px;height:86px;background:#222;border:1px solid #000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:5px;cursor:pointer;z-index:2;font-size:10px}
+  .b.on{background:#d7432e}
+  .taskbar{position:fixed;bottom:0;left:0;width:100%;height:30px;background:linear-gradient(180deg,#3168d5,#4993e6 10%,#235cdc 20%,#1f52c9 90%,#1941a5);display:flex;align-items:center;justify-content:space-between;z-index:90}
+  .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;text-shadow:1px 1px 1px #000}
+  .t-tab{background:#1c4cb8;color:#fff;font-size:12px;padding:4px 12px;border-radius:3px;border:1px solid #5787eb;cursor:pointer;margin-left:8px}
+  .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 12px;display:flex;align-items:center}
+  .smenu{position:fixed;bottom:30px;left:0;width:220px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
+  .smenu-h{background:linear-gradient(180deg,#0997ff,#0053ee);color:#fff;font-weight:bold;padding:8px 10px;font-size:13px}
+  .sitem{display:block;padding:8px 10px;color:#000;text-decoration:none;font-size:12px}
+  .sitem:hover{background:#2f71cd;color:#fff}
+  @media(max-width:740px){.win{left:3%}}
 </style>
 </head>
 <body>
-  <a class="back" href="./">← ジョイコン のプロジェクトへ</a>
 
-  <div class="console">
-    <h1>Joy-Con(R) ピアノ</h1>
-
-    <div class="bar">
-      <button id="cBtn" onclick="connect()">Joy-Con接続</button>
-      <span>状態: <b id="st">未接続</b></span>
-      <span>バッテリー: <b id="bat">--</b></span>
-      <span>本体色: <span id="jcBody" style="display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #999;vertical-align:middle;"></span> <b id="col">--</b></span>
+<div class="win" id="win">
+  <div class="title" id="bar">
+    <span>🎹 Joy-Con(R) ピアノ.exe</span>
+    <div class="wbtns">
+      <div class="wbtn" onclick="win.style.display='none'">_</div>
+      <div class="wbtn" onclick="win.classList.toggle('max')">□</div>
+      <a class="wbtn x" href="./" title="閉じる">×</a>
     </div>
+  </div>
+  <div class="body">
+    <fieldset>
+      <legend>デバイス接続・ステータス</legend>
+      <button id="cBtn" onclick="connect()">Joy-Con(R) 接続</button>
+      <span style="margin-left:10px">状態: <b id="st">未接続</b></span> /
+      <span>電池: <b id="bat">--</b></span> /
+      <span>本体色: <span id="jcBody" style="display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:middle"></span> <b id="col">--</b></span>
+    </fieldset>
 
-    <div class="sliders">
-      <label>持続時間: <input type="range" id="dur" min="50" max="1500" value="300" oninput="dv.textContent=this.value+'ms'"> <b id="dv">300ms</b></label>
-      <label>音量: <input type="range" id="vol" min="20" max="100" value="80" oninput="vv.textContent=this.value+'%'"> <b id="vv">80%</b></label>
-    </div>
+    <fieldset>
+      <legend>サウンド設定</legend>
+      持続時間: <input type="range" id="dur" min="50" max="1500" value="300" oninput="dv.textContent=value+'ms'" style="vertical-align:middle"> <b id="dv">300ms</b>
+      <span style="margin-left:16px">音量: <input type="range" id="vol" min="20" max="100" value="80" oninput="vv.textContent=value+'%'" style="vertical-align:middle"> <b id="vv">80%</b></span>
+    </fieldset>
 
     <div class="piano-wrap">
       <div class="piano" id="piano"></div>
     </div>
   </div>
+</div>
+
+<div class="smenu" id="smenu">
+  <div class="smenu-h">Windows XP</div>
+  <a class="sitem" href="./">📁 joycon フォルダへ戻る</a>
+  <a class="sitem" href="led.html">💡 Joy-Con LED</a>
+  <a class="sitem" href="../">📁 プロジェクト一覧</a>
+</div>
+
+<div class="taskbar">
+  <div style="display:flex;align-items:center">
+    <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'">スタート</div>
+    <div class="t-tab" onclick="win.style.display='block'">🎹 Joy-Con(R) ピアノ</div>
+  </div>
+  <div class="tray" id="clk">00:00</div>
+</div>
 
 <script>
-let dev, pkt=0, tmr, relTmr, wIdx=0;
+let dev,pkt=0,tmr,relTmr,wIdx=0;
 const keys=[
   ['ド',262,'a',0],['#',277,'w',1],['レ',294,'s',0],['#',311,'e',1],['ミ',330,'d',0],['ファ',349,'f',0],['#',370,'t',1],['ソ',392,'g',0],['#',415,'y',1],['ラ',440,'h',0],['#',466,'u',1],['シ',494,'j',0],
   ['ド',523,'k',0],['#',554,'o',1],['レ',587,'l',0],['#',622,'p',1],['ミ',659,';',0],['ファ',698,':',0],['#',740,'[',1],['ソ',784,']',0],['#',831,'\\',1],['ラ',880,'z',0],['#',932,'x',1],['シ',988,'c',0],['ド',1047,'v',0]
@@ -56,79 +92,56 @@ const map={};
 keys.forEach(([n,f,k,isB])=>{
   const d=document.createElement('div'); d.className=isB?'b':'w'; d.dataset.f=f;
   d.innerHTML=`<b>${n}</b><span>${k.toUpperCase()}</span>`;
-  if(isB) d.style.left=(wIdx*38 - 6)+'px'; else wIdx++;
+  if(isB) d.style.left=(wIdx*36 - 11)+'px'; else wIdx++;
   d.onmousedown=()=>{play(f,d);clearTimeout(relTmr);relTmr=setTimeout(()=>stop(),+dur.value);};
   piano.appendChild(d); map[k]={f,d};
 });
 onkeydown=e=>{const m=map[e.key.toLowerCase()];if(m&&!e.repeat){clearTimeout(relTmr);play(m.f,m.d);}};
 onkeyup=e=>{const m=map[e.key.toLowerCase()];if(m)stop();};
 
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const slp=ms=>new Promise(r=>setTimeout(r,ms));
 const hex=b=>'#'+[...b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
 const batMap={4:'フル(100%)',3:'多め(75%)',2:'半分(50%)',1:'少ない(25%)',0:'空(要充電)'};
 
-async function sendCmd(sub, args){
-  const buf=new Uint8Array(10+args.length);
-  buf[0]=pkt++&15;
-  buf.set([0,1,64,64,0,1,64,64],1);
-  buf[9]=sub;
-  buf.set(args,10);
-  await dev.sendReport(0x01,buf);
-  await sleep(60);
+async function sendCmd(sub,args){
+  const buf=new Uint8Array(10+args.length);buf[0]=pkt++&15;buf.set([0,1,64,64,0,1,64,64],1);buf[9]=sub;buf.set(args,10);
+  await dev.sendReport(0x01,buf);await slp(60);
 }
-
 async function connect(){
   try{
     [dev]=await navigator.hid.requestDevice({filters:[{vendorId:0x057e,productId:0x2007}]});
-    if(!dev)return;
-    if(!dev.opened)await dev.open();
+    if(!dev)return;if(!dev.opened)await dev.open();
     dev.oninputreport=e=>{
       const d=e.data;
       if(e.reportId===0x30||e.reportId===0x21){
-        const b=d.getUint8(1)>>4, chg=(b&1)?'(充電中)':'', lv=b>>1;
+        const b=d.getUint8(1)>>4,chg=(b&1)?'(充電中)':'',lv=b>>1;
         bat.textContent=(batMap[lv]||'不明')+chg;
       }
       if(e.reportId===0x21&&d.getUint8(13)===0x10){
         const bodyC=hex([d.getUint8(19),d.getUint8(20),d.getUint8(21)]);
         const btnC=hex([d.getUint8(22),d.getUint8(23),d.getUint8(24)]);
-        jcBody.style.background=bodyC;
-        cBtn.style.background=bodyC;
-        document.querySelector('.console').style.borderRightColor=bodyC;
-        col.textContent=`${bodyC} / ${btnC}`;
+        jcBody.style.background=bodyC;col.textContent=`${bodyC} / ${btnC}`;
       }
     };
-    await sendCmd(0x03,[0x30]);
-    await sendCmd(0x48,[0x01]);
-    await sendCmd(0x10,[0x50,0x60,0x00,0x00,0x06]);
+    await sendCmd(0x03,[0x30]);await sendCmd(0x48,[0x01]);await sendCmd(0x10,[0x50,0x60,0x00,0x00,0x06]);
     st.textContent='接続OK';
-  }catch(err){
-    st.textContent='エラー: '+err.message;
-  }
+  }catch(err){st.textContent='エラー: '+err.message;}
 }
-
 function rumble(f,on){
   if(!dev||!dev.opened)return;
   if(!on)return dev.sendReport(0x10,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64]));
-  const amp=(+vol.value)/100;
-  const ef=Math.round(Math.log2(f/10)*32), hf=(ef-0x60)*4, lf=ef-0x40;
-  const ea=Math.round(Math.log2(amp*8.7)*32);
+  const amp=(+vol.value)/100,ef=Math.round(Math.log2(f/10)*32),hf=(ef-0x60)*4,lf=ef-0x40,ea=Math.round(Math.log2(amp*8.7)*32);
   const r=[hf&255,((hf>>8)&255)+ea*2,lf+((Math.round(ea/2)+64)>>8),(Math.round(ea/2)+64)&255];
   dev.sendReport(0x10,new Uint8Array([pkt++&15,...r,...r]));
 }
+function play(f,el){clearInterval(tmr);document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(el)el.classList.add('on');rumble(f,true);tmr=setInterval(()=>rumble(f,true),45);}
+function stop(){clearInterval(tmr);document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));rumble(0,false);}
 
-function play(f,el){
-  clearInterval(tmr);
-  document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
-  if(el)el.classList.add('on');
-  rumble(f,true);
-  tmr=setInterval(()=>rumble(f,true),45);
-}
-
-function stop(){
-  clearInterval(tmr);
-  document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
-  rumble(0,false);
-}
+let drag=false,ox=0,oy=0;
+bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;drag=true;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};
+onmousemove=e=>{if(!drag)return;win.style.left=(e.clientX-ox)+'px';win.style.top=(e.clientY-oy)+'px';};
+onmouseup=()=>drag=false;
+setInterval(()=>{const d=new Date();clk.textContent=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');},1000);
 </script>
 </body>
 </html>
