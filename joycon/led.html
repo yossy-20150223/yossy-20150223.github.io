@@ -3,49 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joy-Con LEDコントローラー</title>
+<title>Joy-Con LED</title>
 <style>
-  body{background:#ebebeb;color:#2d2d2d;font-family:sans-serif;margin:0;padding:20px;text-align:center;user-select:none}
-  .back{position:fixed;top:14px;left:14px;background:#fff;color:#2d2d2d;text-decoration:none;font-size:13px;font-weight:bold;padding:7px 14px;border-radius:20px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-  .box{display:inline-block;background:#fff;padding:22px 26px;margin-top:28px;border-radius:22px;border-left:16px solid #0ab9e6;border-right:16px solid #ff3c28;box-shadow:0 8px 24px rgba(0,0,0,.1);width:100%;max-width:520px;box-sizing:border-box}
-  .bar{display:flex;justify-content:center;align-items:center;gap:10px;background:#f5f5f5;padding:9px;border-radius:10px;font-size:14px;margin-bottom:14px}
-  button{background:#ff3c28;color:#fff;border:none;padding:8px 16px;border-radius:18px;font-weight:bold;cursor:pointer;font-size:13px;margin:2px}
-  .panel{background:#f5f5f5;padding:14px;border-radius:12px;margin-bottom:12px;font-size:13px}
-  .leds{display:flex;justify-content:center;gap:12px;margin-top:8px}
-  .leds label{background:#fff;padding:7px 14px;border-radius:8px;border:1px solid #ddd;cursor:pointer;font-weight:bold}
+  *{box-sizing:border-box}
+  body{background:#3a6ea5;font-family:"MS PGothic",Tahoma,sans-serif;margin:0;height:100vh;overflow:hidden;user-select:none}
+  .win{position:absolute;top:36px;left:calc(50% - 240px);width:92%;max-width:480px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
+  .win.max{top:0!important;left:0!important;width:100%!important;max-width:100%!important;height:calc(100vh - 30px)!important;border-radius:0}
+  .title{background:linear-gradient(180deg,#0997ff,#0053ee 15%,#0050ee 85%,#06f);color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-shadow:1px 1px #000;cursor:move}
+  .wbtns{display:flex;gap:3px}
+  .wbtn{background:#0054e3;color:#fff;border:1px solid #fff;width:20px;height:20px;text-align:center;line-height:17px;border-radius:3px;font-size:12px;cursor:pointer;text-decoration:none}
+  .wbtn.x{background:#d7432e}
+  .body{padding:14px;font-size:12px;color:#000}
+  fieldset{border:1px solid #aca899;border-radius:4px;padding:12px;margin:0 0 12px}
+  legend{color:#003399;font-weight:bold;padding:0 4px}
+  button{background:#ece9d8;border:2px outset #fff;padding:5px 12px;font-family:inherit;font-size:12px;cursor:pointer;margin:2px}
+  button:active{border-style:inset}
+  .leds{display:flex;gap:14px;margin-top:4px}
   .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-  .row input{width:55%}
+  .row input{width:65%}
+  .taskbar{position:fixed;bottom:0;left:0;width:100%;height:30px;background:linear-gradient(180deg,#3168d5,#4993e6 10%,#235cdc 20%,#1f52c9 90%,#1941a5);display:flex;align-items:center;justify-content:space-between;z-index:90}
+  .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;text-shadow:1px 1px 1px #000}
+  .t-tab{background:#1c4cb8;color:#fff;font-size:12px;padding:4px 12px;border-radius:3px;border:1px solid #5787eb;cursor:pointer;margin-left:8px}
+  .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 12px;display:flex;align-items:center}
+  .smenu{position:fixed;bottom:30px;left:0;width:220px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
+  .smenu-h{background:linear-gradient(180deg,#0997ff,#0053ee);color:#fff;font-weight:bold;padding:8px 10px;font-size:13px}
+  .sitem{display:block;padding:8px 10px;color:#000;text-decoration:none;font-size:12px}
+  .sitem:hover{background:#2f71cd;color:#fff}
+  @media(max-width:520px){.win{left:4%}}
 </style>
 </head>
 <body>
-<a class="back" href="./">← 戻る</a>
-<div class="box" id="box">
-  <h2 style="margin:0 0 12px">Joy-Con(R) LED</h2>
-  <div class="bar">
-    <button id="cBtn" onclick="conn()">Joy-Con接続</button>
-    <span id="st">未接続</span>
-  </div>
 
-  <div class="panel">
-    <b>側面プレイヤーランプ（緑LED 1〜4）</b>
-    <div class="leds">
-      <label><input type="checkbox" id="p1" onchange="setPLed()"> 1</label>
-      <label><input type="checkbox" id="p2" onchange="setPLed()"> 2</label>
-      <label><input type="checkbox" id="p3" onchange="setPLed()"> 3</label>
-      <label><input type="checkbox" id="p4" onchange="setPLed()"> 4</label>
+<div class="win" id="win">
+  <div class="title" id="bar">
+    <span>💡 Joy-Con(R) LED.exe</span>
+    <div class="wbtns">
+      <div class="wbtn" onclick="win.style.display='none'">_</div>
+      <div class="wbtn" onclick="win.classList.toggle('max')">□</div>
+      <a class="wbtn x" href="./" title="閉じる">×</a>
     </div>
   </div>
+  <div class="body">
+    <fieldset>
+      <legend>デバイス接続</legend>
+      <button onclick="conn()">Joy-Con(R) 接続</button>
+      <span style="margin-left:10px">状態: <b id="st">未接続</b></span> /
+      <span>本体色: <span id="jcBody" style="display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:middle"></span> <b id="col">--</b></span>
+    </fieldset>
 
-  <div class="panel" style="margin-bottom:0">
-    <b>HOMEお知らせランプ（青LED）</b><br><br>
-    <button style="background:#0ab9e6" onclick="setHLed(15,15,0)">常時点灯</button>
-    <button style="background:#0ab9e6" onclick="setHLed(15,2,12)">ホタル点滅</button>
-    <button style="background:#0ab9e6" onclick="setHLed(15,1,0)">高速点滅</button>
-    <button style="background:#555" onclick="setHLed(0,0,0)">消灯</button>
-    <div class="row"><span>明るさ</span><input type="range" id="br" min="1" max="15" value="15" oninput="customLed()"></div>
-    <div class="row"><span>点滅間隔</span><input type="range" id="sp" min="1" max="15" value="4" oninput="customLed()"></div>
-    <div class="row"><span>フェード</span><input type="range" id="fd" min="0" max="15" value="2" oninput="customLed()"></div>
+    <fieldset>
+      <legend>側面プレイヤーランプ (緑LED 1〜4)</legend>
+      <div class="leds">
+        <label><input type="checkbox" id="p1" onchange="setPLed()"> ランプ 1</label>
+        <label><input type="checkbox" id="p2" onchange="setPLed()"> ランプ 2</label>
+        <label><input type="checkbox" id="p3" onchange="setPLed()"> ランプ 3</label>
+        <label><input type="checkbox" id="p4" onchange="setPLed()"> ランプ 4</label>
+      </div>
+    </fieldset>
+
+    <fieldset style="margin-bottom:0">
+      <legend>HOME お知らせランプ (青LED)</legend>
+      <div style="margin-bottom:8px">
+        <button onclick="setHLed(15,15,0)">常時点灯</button>
+        <button onclick="setHLed(15,2,12)">ホタル点滅</button>
+        <button onclick="setHLed(15,1,0)">高速点滅</button>
+        <button onclick="setHLed(0,0,0)">消灯</button>
+      </div>
+      <div class="row"><span>明るさ</span><input type="range" id="br" min="1" max="15" value="15" oninput="customLed()"></div>
+      <div class="row"><span>点滅間隔</span><input type="range" id="sp" min="1" max="15" value="4" oninput="customLed()"></div>
+      <div class="row"><span>フェード</span><input type="range" id="fd" min="0" max="15" value="2" oninput="customLed()"></div>
+    </fieldset>
   </div>
+</div>
+
+<div class="smenu" id="smenu">
+  <div class="smenu-h">Windows XP</div>
+  <a class="sitem" href="./">📁 joycon フォルダへ戻る</a>
+  <a class="sitem" href="piano.html">🎹 Joy-Con ピアノ</a>
+  <a class="sitem" href="../">📁 プロジェクト一覧</a>
+</div>
+
+<div class="taskbar">
+  <div style="display:flex;align-items:center">
+    <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'">スタート</div>
+    <div class="t-tab" onclick="win.style.display='block'">💡 Joy-Con(R) LED</div>
+  </div>
+  <div class="tray" id="clk">00:00</div>
 </div>
 
 <script>
@@ -63,10 +106,9 @@ async function conn(){
   await dev.open();
   dev.oninputreport=e=>{
     const d=e.data;
-    if(e.reportId===0x21 && d.getUint8(13)===0x10){
+    if(e.reportId===0x21&&d.getUint8(13)===0x10){
       const bodyC=hex([d.getUint8(19),d.getUint8(20),d.getUint8(21)]);
-      cBtn.style.background=bodyC;
-      box.style.borderRightColor=bodyC;
+      jcBody.style.background=bodyC;col.textContent=bodyC;
     }
   };
   await cmd(0x03,[0x30]);
@@ -78,19 +120,18 @@ function setPLed(){
   cmd(0x30,[mask]);
 }
 function setHLed(onI,dur,fade){
-  if(!onI)return cmd(0x38,[0,0]); // 消灯
-  if(dur>=15)return cmd(0x38,[0x01,(onI<<4)|0x00]); // 常時点灯（サイクル0＝無限固定）
-  const f=Math.max(1,fade), b0=(2<<4)|f, b2=(onI<<4)|0, b3=(f<<4)|dur, b4=(f<<4)|dur;
-  cmd(0x38,[b0,0,b2,b3,b4]); // 点滅
+  if(!onI)return cmd(0x38,[0,0]);
+  if(dur>=15)return cmd(0x38,[0x01,(onI<<4)|0x00]);
+  const f=Math.max(1,fade),b0=(2<<4)|f,b2=(onI<<4)|0,b3=(f<<4)|dur,b4=(f<<4)|dur;
+  cmd(0x38,[b0,0,b2,b3,b4]);
 }
+function customLed(){setHLed(+br.value,+sp.value,+fd.value);}
 
-  const f=Math.max(1,fade);
-  const b0=(2<<4)|f, b2=(onI<<4)|0, b3=(f<<4)|dur, b4=(f<<4)|dur;
-  cmd(0x38,[b0,0,b2,b3,b4])
-
-function customLed(){
-  setHLed(+br.value, +sp.value, +fd.value);
-}
+let drag=false,ox=0,oy=0;
+bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;drag=true;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};
+onmousemove=e=>{if(!drag)return;win.style.left=(e.clientX-ox)+'px';win.style.top=(e.clientY-oy)+'px';};
+onmouseup=()=>drag=false;
+setInterval(()=>{const d=new Date();clk.textContent=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');},1000);
 </script>
 </body>
 </html>
