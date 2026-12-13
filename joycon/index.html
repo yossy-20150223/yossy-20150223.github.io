@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ジョイコン のプロジェクト</title>
+<title>Joy-Con Projects</title>
 <style>
   *{box-sizing:border-box}
   body{background:#3a6ea5;font-family:"MS PGothic",Tahoma,sans-serif;margin:0;height:100vh;overflow:hidden;user-select:none}
@@ -28,9 +28,10 @@
   .file{width:36px;height:44px;background:#fff;border:1px solid #7f9db9;margin:0 auto 6px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;color:#0054e3;box-shadow:1px 1px 2px rgba(0,0,0,.15)}
   .file::after{content:"";position:absolute;top:0;right:0;border-width:0 10px 10px 0;border-style:solid;border-color:#ece9d8 #ece9d8 #7f9db9 #7f9db9}
   .taskbar{position:fixed;bottom:0;left:0;width:100%;height:30px;background:linear-gradient(180deg,#3168d5,#4993e6 10%,#235cdc 20%,#1f52c9 90%,#1941a5);display:flex;align-items:center;justify-content:space-between;z-index:90}
-  .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;box-shadow:2px 0 5px rgba(0,0,0,.4);text-shadow:1px 1px 1px #000}
+  .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;text-shadow:1px 1px 1px #000}
   .t-tab{background:#1c4cb8;color:#fff;font-size:12px;padding:4px 12px;border-radius:3px;border:1px solid #5787eb;cursor:pointer;margin-left:8px}
-  .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 12px;display:flex;align-items:center}
+  .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 10px;display:flex;align-items:center;gap:8px}
+  .langbtn{background:#fff;color:#0054e3;border:none;border-radius:3px;font-weight:bold;font-size:11px;padding:2px 6px;cursor:pointer}
   .smenu{position:fixed;bottom:30px;left:0;width:240px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
   .smenu-h{background:linear-gradient(180deg,#0997ff,#0053ee);color:#fff;font-weight:bold;padding:10px;font-size:14px}
   .smenu-b{padding:6px}
@@ -50,7 +51,7 @@
 
 <div class="win" id="win">
   <div class="title" id="bar">
-    <span>ジョイコン のプロジェクト</span>
+    <span data-t="title">ジョイコン のプロジェクト</span>
     <div class="wbtns">
       <div class="wbtn" onclick="win.style.display='none'">_</div>
       <div class="wbtn" onclick="win.classList.toggle('max')">□</div>
@@ -58,12 +59,12 @@
     </div>
   </div>
   <div class="addr">
-    <a class="backbtn" href="../">← 戻る</a>
-    <span>アドレス(D)</span>
-    <div class="addr-box">C:\プロジェクト\joycon</div>
+    <a class="backbtn" href="../" data-t="back">← 戻る</a>
+    <span data-t="addr">アドレス(D)</span>
+    <div class="addr-box" data-t="path">C:\プロジェクト\joycon</div>
   </div>
   <div class="content">
-    <a class="item" href="piano.html"><div class="file">HTML</div><div>Joy-Con ピアノ</div></a>
+    <a class="item" href="piano.html"><div class="file">HTML</div><div data-t="piano">Joy-Con ピアノ</div></a>
     <a class="item" href="led.html"><div class="file">HTML</div><div>Joy-Con LED</div></a>
   </div>
 </div>
@@ -73,30 +74,42 @@
   <p>DRIVER_IRQL_NOT_LESS_OR_EQUAL (joycon.sys)</p>
   <p>*** STOP: 0x000000D1 (0x00000000, 0x00000002, 0x00000000, 0xF86B5A89)</p>
   <br>
-  <p style="background:#fff;color:#0000aa;display:inline-block;padding:2px 8px;font-weight:bold">画面をクリックすると再起動します...</p>
+  <p style="background:#fff;color:#0000aa;display:inline-block;padding:2px 8px;font-weight:bold">Click screen to reboot...</p>
 </div>
 
 <div class="smenu" id="smenu">
   <div class="smenu-h">Windows XP</div>
   <div class="smenu-b">
-    <a class="sitem" href="piano.html">🎹 Joy-Con ピアノ</a>
-    <a class="sitem" href="led.html">💡 Joy-Con LED</a>
-    <a class="sitem" href="../">📁 上のフォルダへ戻る</a>
+    <a class="sitem" href="piano.html" data-t="piano">Joy-Con ピアノ</a>
+    <a class="sitem" href="led.html">Joy-Con LED</a>
+    <a class="sitem" href="../" data-t="up">📁 上のフォルダへ戻る</a>
   </div>
   <div class="smenu-f">
-    <button class="offbtn" onclick="smenu.style.display='none';bsod.style.display='block'">終了オプション</button>
+    <button class="offbtn" onclick="smenu.style.display='none';bsod.style.display='block'" data-t="off">終了オプション</button>
   </div>
 </div>
 
 <div class="taskbar">
   <div style="display:flex;align-items:center">
-    <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'">スタート</div>
-    <div class="t-tab" onclick="openWin()">📁 ジョイコン のプロジェクト</div>
+    <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'" data-t="start">スタート</div>
+    <div class="t-tab" onclick="openWin()" data-t="title">ジョイコン のプロジェクト</div>
   </div>
-  <div class="tray" id="clk">00:00</div>
+  <div class="tray">
+    <button class="langbtn" onclick="toggleLang()">JP / EN</button>
+    <span id="clk">00:00</span>
+  </div>
 </div>
 
 <script>
+const dict={
+  ja:{title:'ジョイコン のプロジェクト',back:'← 戻る',addr:'アドレス(D)',path:'C:\\プロジェクト\\joycon',piano:'Joy-Con ピアノ',up:'📁 上のフォルダへ戻る',off:'終了オプション',start:'スタート'},
+  en:{title:'Joy-Con Projects',back:'← Back',addr:'Address(D)',path:'C:\\Projects\\joycon',piano:'Joy-Con Piano',up:'📁 Up one level',off:'Turn Off Computer',start:'start'}
+};
+let lang=navigator.language.startsWith('ja')?'ja':'en';
+function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=dict[lang][e.dataset.t]);}
+function toggleLang(){lang=lang==='ja'?'en':'ja';applyLang();}
+applyLang();
+
 function openWin(){win.style.display='block';smenu.style.display='none';}
 let drag=false,ox=0,oy=0;
 bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;drag=true;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};
