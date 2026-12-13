@@ -3,37 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>プロジェクト</title>
+<title>ジョイコン のプロジェクト</title>
 <style>
   *{box-sizing:border-box}
   body{background:#3a6ea5;font-family:"MS PGothic",Tahoma,sans-serif;margin:0;height:100vh;overflow:hidden;user-select:none}
   .desk{padding:20px;display:flex;flex-direction:column;gap:20px}
   .d-icon{width:76px;text-align:center;color:#fff;font-size:12px;cursor:pointer;text-shadow:1px 1px 2px #000}
-  .d-icon:hover{opacity:.85}
   .folder{width:46px;height:34px;background:linear-gradient(180deg,#ffe680,#f5b800);border:1px solid #b8860b;border-radius:2px 6px 2px 2px;margin:0 auto 5px;position:relative;box-shadow:1px 1px 2px rgba(0,0,0,.3)}
   .folder::before{content:"";position:absolute;top:-5px;left:-1px;width:18px;height:5px;background:#ffe680;border:1px solid #b8860b;border-bottom:none;border-radius:3px 3px 0 0}
-  .trash{width:36px;height:40px;background:linear-gradient(90deg,#e0e0e0,#fff,#b0b0b0);border:1px solid #555;border-radius:2px 2px 6px 6px;margin:0 auto 5px;position:relative}
-  .trash::before{content:"";position:absolute;top:-4px;left:-3px;width:40px;height:4px;background:#999;border:1px solid #444}
-
-  /* ウィンドウ */
   .win{position:absolute;top:40px;left:calc(50% - 330px);width:92%;max-width:660px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
   .win.max{top:0!important;left:0!important;width:100%!important;max-width:100%!important;height:calc(100vh - 30px)!important;border-radius:0}
   .title{background:linear-gradient(180deg,#0997ff,#0053ee 15%,#0050ee 85%,#06f);color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-shadow:1px 1px #000;cursor:move}
   .wbtns{display:flex;gap:3px}
   .wbtn{background:#0054e3;color:#fff;border:1px solid #fff;width:20px;height:20px;text-align:center;line-height:17px;border-radius:3px;font-size:12px;cursor:pointer}
-  .wbtn:hover{filter:brightness(1.2)}
   .wbtn.x{background:#d7432e}
   .addr{background:#ece9d8;padding:5px 8px;border-bottom:1px solid #aca899;display:flex;align-items:center;gap:6px;font-size:12px}
+  .backbtn{text-decoration:none;color:#000;background:#f5f4ea;border:1px solid #aca899;padding:2px 8px;border-radius:3px}
+  .backbtn:hover{border-color:#0054e3;background:#fff}
   .addr-box{flex:1;background:#fff;border:1px solid #7f9db9;padding:3px 6px}
   .content{background:#fff;height:290px;padding:20px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:24px}
   .win.max .content{height:calc(100% - 62px)}
-  .item{width:92px;text-align:center;text-decoration:none;color:#000;font-size:12px;padding:6px;border:1px solid transparent;border-radius:3px}
+  .item{width:100px;text-align:center;text-decoration:none;color:#000;font-size:12px;padding:6px;border:1px solid transparent;border-radius:3px}
   .item:hover{background:#eef4ff;border-color:#99c2ff}
-
-  /* タスクバー＆スタートメニュー */
+  .file{width:36px;height:44px;background:#fff;border:1px solid #7f9db9;margin:0 auto 6px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;color:#0054e3;box-shadow:1px 1px 2px rgba(0,0,0,.15)}
+  .file::after{content:"";position:absolute;top:0;right:0;border-width:0 10px 10px 0;border-style:solid;border-color:#ece9d8 #ece9d8 #7f9db9 #7f9db9}
   .taskbar{position:fixed;bottom:0;left:0;width:100%;height:30px;background:linear-gradient(180deg,#3168d5,#4993e6 10%,#235cdc 20%,#1f52c9 90%,#1941a5);display:flex;align-items:center;justify-content:space-between;z-index:90}
-  .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;gap:6px;cursor:pointer;box-shadow:2px 0 5px rgba(0,0,0,.4);text-shadow:1px 1px 1px #000}
-  .start:hover{filter:brightness(1.1)}
+  .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;box-shadow:2px 0 5px rgba(0,0,0,.4);text-shadow:1px 1px 1px #000}
   .t-tab{background:#1c4cb8;color:#fff;font-size:12px;padding:4px 12px;border-radius:3px;border:1px solid #5787eb;cursor:pointer;margin-left:8px}
   .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 12px;display:flex;align-items:center}
   .smenu{position:fixed;bottom:30px;left:0;width:240px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
@@ -43,9 +38,6 @@
   .sitem:hover{background:#2f71cd;color:#fff}
   .smenu-f{background:#3c7fb1;padding:6px;text-align:right}
   .offbtn{background:#d7432e;color:#fff;border:1px solid #fff;padding:4px 10px;font-size:12px;border-radius:3px;cursor:pointer}
-
-  /* エラーダイアログ＆ブルースクリーン */
-  .err{position:fixed;top:35%;left:calc(50% - 160px);width:320px;background:#ece9d8;border:3px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.6);display:none;z-index:100}
   .bsod{position:fixed;inset:0;background:#0000aa;color:#fff;font-family:"Courier New",monospace;padding:40px 24px;font-size:15px;line-height:1.6;display:none;z-index:999;cursor:pointer}
   @media(max-width:700px){.win{left:4%}}
 </style>
@@ -53,39 +45,29 @@
 <body>
 
 <div class="desk">
-  <div class="d-icon" onclick="openWin()"><div class="folder"></div><div>プロジェクト</div></div>
-  <div class="d-icon" onclick="alert('ごみ箱は空です。')"><div class="trash"></div><div>ごみ箱</div></div>
+  <div class="d-icon" onclick="openWin()"><div class="folder"></div><div>joycon</div></div>
 </div>
 
 <div class="win" id="win">
   <div class="title" id="bar">
-    <span>プロジェクト</span>
+    <span>ジョイコン のプロジェクト</span>
     <div class="wbtns">
       <div class="wbtn" onclick="win.style.display='none'">_</div>
       <div class="wbtn" onclick="win.classList.toggle('max')">□</div>
-      <div class="wbtn x" onclick="err.style.display='block'">×</div>
+      <div class="wbtn x" onclick="win.style.display='none'">×</div>
     </div>
   </div>
-  <div class="addr"><span>アドレス(D)</span><div class="addr-box">C:\プロジェクト</div></div>
+  <div class="addr">
+    <a class="backbtn" href="../">← 戻る</a>
+    <span>アドレス(D)</span>
+    <div class="addr-box">C:\プロジェクト\joycon</div>
+  </div>
   <div class="content">
-    <a class="item" href="joycon/">
-      <div class="folder"></div>
-      <div>joycon</div>
-    </a>
+    <a class="item" href="piano.html"><div class="file">HTML</div><div>Joy-Con ピアノ</div></a>
+    <a class="item" href="led.html"><div class="file">HTML</div><div>Joy-Con LED</div></a>
   </div>
 </div>
 
-<!-- エラーダイアログ -->
-<div class="err" id="err">
-  <div class="title" style="cursor:default"><span>explorer.exe - エラー</span><div class="wbtn x" onclick="err.style.display='none'">×</div></div>
-  <div style="padding:18px;font-size:13px;text-align:center">
-    <p style="margin:0 0 16px">⚠️ プロジェクトを終了するとシステムが不安定になる可能性があります。</p>
-    <button onclick="err.style.display='none';bsod.style.display='block'" style="padding:4px 18px;margin-right:8px">強制終了</button>
-    <button onclick="err.style.display='none'" style="padding:4px 18px">キャンセル</button>
-  </div>
-</div>
-
-<!-- ブルースクリーン -->
 <div class="bsod" id="bsod" onclick="bsod.style.display='none';openWin()">
   <p>A problem has been detected and Windows has been shut down to prevent damage to your computer.</p>
   <p>DRIVER_IRQL_NOT_LESS_OR_EQUAL (joycon.sys)</p>
@@ -94,23 +76,22 @@
   <p style="background:#fff;color:#0000aa;display:inline-block;padding:2px 8px;font-weight:bold">画面をクリックすると再起動します...</p>
 </div>
 
-<!-- スタートメニュー -->
 <div class="smenu" id="smenu">
   <div class="smenu-h">Windows XP</div>
   <div class="smenu-b">
-    <a class="sitem" href="joycon/">📁 joycon フォルダを開く</a>
-    <div class="sitem" onclick="openWin();smenu.style.display='none'">📁 プロジェクトを表示</div>
+    <a class="sitem" href="piano.html">🎹 Joy-Con ピアノ</a>
+    <a class="sitem" href="led.html">💡 Joy-Con LED</a>
+    <a class="sitem" href="../">📁 上のフォルダへ戻る</a>
   </div>
   <div class="smenu-f">
     <button class="offbtn" onclick="smenu.style.display='none';bsod.style.display='block'">終了オプション</button>
   </div>
 </div>
 
-<!-- タスクバー -->
 <div class="taskbar">
   <div style="display:flex;align-items:center">
     <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'">スタート</div>
-    <div class="t-tab" onclick="openWin()">📁 プロジェクト</div>
+    <div class="t-tab" onclick="openWin()">📁 ジョイコン のプロジェクト</div>
   </div>
   <div class="tray" id="clk">00:00</div>
 </div>
@@ -125,4 +106,3 @@ setInterval(()=>{const d=new Date();clk.textContent=d.getHours().toString().padS
 </script>
 </body>
 </html>
-
