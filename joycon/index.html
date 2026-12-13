@@ -3,119 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joy-Con Projects</title>
+<title>Joy-Con Piano</title>
 <style>
   *{box-sizing:border-box}
   body{background:#3a6ea5;font-family:"MS PGothic",Tahoma,sans-serif;margin:0;height:100vh;overflow:hidden;user-select:none}
-  .desk{padding:20px;display:flex;flex-direction:column;gap:20px}
-  .d-icon{width:76px;text-align:center;color:#fff;font-size:12px;cursor:pointer;text-shadow:1px 1px 2px #000}
-  .folder{width:46px;height:34px;background:linear-gradient(180deg,#ffe680,#f5b800);border:1px solid #b8860b;border-radius:2px 6px 2px 2px;margin:0 auto 5px;position:relative;box-shadow:1px 1px 2px rgba(0,0,0,.3)}
-  .folder::before{content:"";position:absolute;top:-5px;left:-1px;width:18px;height:5px;background:#ffe680;border:1px solid #b8860b;border-bottom:none;border-radius:3px 3px 0 0}
-  .win{position:absolute;top:40px;left:calc(50% - 330px);width:92%;max-width:660px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
+  .win{position:absolute;top:24px;left:calc(50% - 480px);width:96%;max-width:960px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
   .win.max{top:0!important;left:0!important;width:100%!important;max-width:100%!important;height:calc(100vh - 30px)!important;border-radius:0}
   .title{background:linear-gradient(180deg,#0997ff,#0053ee 15%,#0050ee 85%,#06f);color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-shadow:1px 1px #000;cursor:move}
   .wbtns{display:flex;gap:3px}
-  .wbtn{background:#0054e3;color:#fff;border:1px solid #fff;width:20px;height:20px;text-align:center;line-height:17px;border-radius:3px;font-size:12px;cursor:pointer}
+  .wbtn{background:#0054e3;color:#fff;border:1px solid #fff;width:20px;height:20px;text-align:center;line-height:17px;border-radius:3px;font-size:12px;cursor:pointer;text-decoration:none}
   .wbtn.x{background:#d7432e}
-  .addr{background:#ece9d8;padding:5px 8px;border-bottom:1px solid #aca899;display:flex;align-items:center;gap:6px;font-size:12px}
-  .backbtn{text-decoration:none;color:#000;background:#f5f4ea;border:1px solid #aca899;padding:2px 8px;border-radius:3px}
-  .backbtn:hover{border-color:#0054e3;background:#fff}
-  .addr-box{flex:1;background:#fff;border:1px solid #7f9db9;padding:3px 6px}
-  .content{background:#fff;height:290px;padding:20px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:24px}
-  .win.max .content{height:calc(100% - 62px)}
-  .item{width:100px;text-align:center;text-decoration:none;color:#000;font-size:12px;padding:6px;border:1px solid transparent;border-radius:3px}
-  .item:hover{background:#eef4ff;border-color:#99c2ff}
-  .file{width:36px;height:44px;background:#fff;border:1px solid #7f9db9;margin:0 auto 6px;position:relative;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;color:#0054e3;box-shadow:1px 1px 2px rgba(0,0,0,.15)}
-  .file::after{content:"";position:absolute;top:0;right:0;border-width:0 10px 10px 0;border-style:solid;border-color:#ece9d8 #ece9d8 #7f9db9 #7f9db9}
+  .body{padding:12px;font-size:12px;color:#000}
+  .row-box{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  fieldset{flex:1;min-width:280px;border:1px solid #aca899;border-radius:4px;padding:8px 10px;margin:0}
+  legend{color:#003399;font-weight:bold;padding:0 4px}
+  button{background:#ece9d8;border:2px outset #fff;padding:4px 12px;font-family:inherit;font-size:12px;cursor:pointer}
+  button:active{border-style:inset}
+  .piano-wrap{overflow-x:auto;background:#808080;padding:8px;border:2px inset #fff;text-align:center}
+  .piano{position:relative;display:inline-flex;height:145px;background:#000}
+  .w{width:54px;height:145px;background:#fff;border:1px solid #666;color:#000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:6px;cursor:pointer;z-index:1;font-size:12px}
+  .w.on{background:#316ac5;color:#fff}
+  .b{position:absolute;width:32px;height:90px;background:#222;border:1px solid #000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:5px;cursor:pointer;z-index:2;font-size:10px}
+  .b.on{background:#d7432e}
   .taskbar{position:fixed;bottom:0;left:0;width:100%;height:30px;background:linear-gradient(180deg,#3168d5,#4993e6 10%,#235cdc 20%,#1f52c9 90%,#1941a5);display:flex;align-items:center;justify-content:space-between;z-index:90}
   .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;text-shadow:1px 1px 1px #000}
   .t-tab{background:#1c4cb8;color:#fff;font-size:12px;padding:4px 12px;border-radius:3px;border:1px solid #5787eb;cursor:pointer;margin-left:8px}
   .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 10px;display:flex;align-items:center;gap:8px}
   .langbtn{background:#fff;color:#0054e3;border:none;border-radius:3px;font-weight:bold;font-size:11px;padding:2px 6px;cursor:pointer}
-  .smenu{position:fixed;bottom:30px;left:0;width:240px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
-  .smenu-h{background:linear-gradient(180deg,#0997ff,#0053ee);color:#fff;font-weight:bold;padding:10px;font-size:14px}
-  .smenu-b{padding:6px}
-  .sitem{display:block;padding:8px 10px;color:#000;text-decoration:none;font-size:13px;cursor:pointer;border-radius:3px}
+  .smenu{position:fixed;bottom:30px;left:0;width:220px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
+  .smenu-h{background:linear-gradient(180deg,#0997ff,#0053ee);color:#fff;font-weight:bold;padding:8px 10px;font-size:13px}
+  .sitem{display:block;padding:8px 10px;color:#000;text-decoration:none;font-size:12px}
   .sitem:hover{background:#2f71cd;color:#fff}
-  .smenu-f{background:#3c7fb1;padding:6px;text-align:right}
-  .offbtn{background:#d7432e;color:#fff;border:1px solid #fff;padding:4px 10px;font-size:12px;border-radius:3px;cursor:pointer}
-  .bsod{position:fixed;inset:0;background:#0000aa;color:#fff;font-family:"Courier New",monospace;padding:40px 24px;font-size:15px;line-height:1.6;display:none;z-index:999;cursor:pointer}
-  @media(max-width:700px){.win{left:4%}}
+  @media(max-width:1000px){.win{left:2%}}
 </style>
 </head>
 <body>
-
-<div class="desk">
-  <div class="d-icon" onclick="openWin()"><div class="folder"></div><div>joycon</div></div>
-</div>
-
 <div class="win" id="win">
   <div class="title" id="bar">
-    <span data-t="title">ジョイコン のプロジェクト</span>
-    <div class="wbtns">
-      <div class="wbtn" onclick="win.style.display='none'">_</div>
-      <div class="wbtn" onclick="win.classList.toggle('max')">□</div>
-      <div class="wbtn x" onclick="win.style.display='none'">×</div>
+    <span data-t="title">🎹 Joy-Con(R) ピアノ.exe</span>
+    <div class="wbtns"><div class="wbtn" onclick="win.style.display='none'">_</div><div class="wbtn" onclick="win.classList.toggle('max')">□</div><a class="wbtn x" href="./">×</a></div>
+  </div>
+  <div class="body">
+    <div class="row-box">
+      <fieldset><legend data-t="dev">デバイス接続</legend>
+        <button onclick="conn()" data-t="conn">Joy-Con(R) 接続</button>
+        <span data-t="stl">状態</span>:<b id="st" data-t="stw">未接続</b> / <span data-t="batl">電池</span>:<b id="bat">--</b> / <span data-t="coll">色</span>:<span id="jcBody" style="display:inline-block;width:11px;height:11px;border:1px solid #000;vertical-align:middle"></span><b id="col">--</b>
+      </fieldset>
+      <fieldset><legend data-t="snd">サウンド設定</legend>
+        <span data-t="durl">持続</span>:<input type="range" id="dur" min="50" max="1500" value="300" oninput="dv.textContent=value+'ms'" style="width:90px;vertical-align:middle"><b id="dv">300ms</b>
+        <span data-t="voll" style="margin-left:8px">音量</span>:<input type="range" id="vol" min="20" max="100" value="80" oninput="vv.textContent=value+'%'" style="width:90px;vertical-align:middle"><b id="vv">80%</b>
+      </fieldset>
     </div>
-  </div>
-  <div class="addr">
-    <a class="backbtn" href="../" data-t="back">← 戻る</a>
-    <span data-t="addr">アドレス(D)</span>
-    <div class="addr-box" data-t="path">C:\プロジェクト\joycon</div>
-  </div>
-  <div class="content">
-    <a class="item" href="piano.html"><div class="file">HTML</div><div data-t="piano">Joy-Con ピアノ</div></a>
-    <a class="item" href="led.html"><div class="file">HTML</div><div>Joy-Con LED</div></a>
+    <div class="piano-wrap"><div class="piano" id="piano"></div></div>
   </div>
 </div>
-
-<div class="bsod" id="bsod" onclick="bsod.style.display='none';openWin()">
-  <p>A problem has been detected and Windows has been shut down to prevent damage to your computer.</p>
-  <p>DRIVER_IRQL_NOT_LESS_OR_EQUAL (joycon.sys)</p>
-  <p>*** STOP: 0x000000D1 (0x00000000, 0x00000002, 0x00000000, 0xF86B5A89)</p>
-  <br>
-  <p style="background:#fff;color:#0000aa;display:inline-block;padding:2px 8px;font-weight:bold">Click screen to reboot...</p>
-</div>
-
-<div class="smenu" id="smenu">
-  <div class="smenu-h">Windows XP</div>
-  <div class="smenu-b">
-    <a class="sitem" href="piano.html" data-t="piano">Joy-Con ピアノ</a>
-    <a class="sitem" href="led.html">Joy-Con LED</a>
-    <a class="sitem" href="../" data-t="up">📁 上のフォルダへ戻る</a>
-  </div>
-  <div class="smenu-f">
-    <button class="offbtn" onclick="smenu.style.display='none';bsod.style.display='block'" data-t="off">終了オプション</button>
-  </div>
-</div>
-
+<div class="smenu" id="smenu"><div class="smenu-h">Windows XP</div><a class="sitem" href="./" data-t="back">📁 joycon フォルダへ戻る</a><a class="sitem" href="led.html">💡 Joy-Con LED</a><a class="sitem" href="../" data-t="top">📁 プロジェクト一覧</a></div>
 <div class="taskbar">
-  <div style="display:flex;align-items:center">
-    <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'" data-t="start">スタート</div>
-    <div class="t-tab" onclick="openWin()" data-t="title">ジョイコン のプロジェクト</div>
-  </div>
-  <div class="tray">
-    <button class="langbtn" onclick="toggleLang()">JP / EN</button>
-    <span id="clk">00:00</span>
-  </div>
+  <div style="display:flex;align-items:center"><div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'" data-t="start">スタート</div><div class="t-tab" onclick="win.style.display='block'" data-t="tab">🎹 Joy-Con(R) ピアノ</div></div>
+  <div class="tray"><button class="langbtn" onclick="toggleLang()">JP / EN</button><span id="clk">00:00</span></div>
 </div>
-
 <script>
-const dict={
-  ja:{title:'ジョイコン のプロジェクト',back:'← 戻る',addr:'アドレス(D)',path:'C:\\プロジェクト\\joycon',piano:'Joy-Con ピアノ',up:'📁 上のフォルダへ戻る',off:'終了オプション',start:'スタート'},
-  en:{title:'Joy-Con Projects',back:'← Back',addr:'Address(D)',path:'C:\\Projects\\joycon',piano:'Joy-Con Piano',up:'📁 Up one level',off:'Turn Off Computer',start:'start'}
-};
-let lang=navigator.language.startsWith('ja')?'ja':'en';
-function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=dict[lang][e.dataset.t]);}
+const dict={ja:{title:'🎹 Joy-Con(R) ピアノ.exe',dev:'デバイス接続',conn:'Joy-Con(R) 接続',stl:'状態',stw:'未接続',sto:'接続OK',batl:'電池',coll:'色',snd:'サウンド設定',durl:'持続',voll:'音量',back:'📁 joycon フォルダへ戻る',top:'📁 プロジェクト一覧',start:'スタート',tab:'🎹 Joy-Con(R) ピアノ'},en:{title:'🎹 Joy-Con(R) Piano.exe',dev:'Device',conn:'Connect Joy-Con(R)',stl:'Status',stw:'Offline',sto:'Connected',batl:'Bat',coll:'Color',snd:'Sound',durl:'Len',voll:'Vol',back:'📁 Back to joycon',top:'📁 All Projects',start:'start',tab:'🎹 Joy-Con(R) Piano'}};
+const batD={ja:['空','少ない','半分','多め','フル'],en:['Empty','Low','Med','High','Full']};
+let lang=navigator.language.startsWith('ja')?'ja':'en',ok=0,bl=null,cg=0,dev,pkt=0,tmr,rt,wi=0;
+function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>{if(e.id==='st'&&ok)return;e.textContent=dict[lang][e.dataset.t];});if(ok)st.textContent=dict[lang].sto;if(bl!==null)bat.textContent=batD[lang][bl]+(cg?'⚡':'');document.querySelectorAll('.w').forEach(w=>w.querySelector('b').textContent=lang==='ja'?w.dataset.j:w.dataset.e);}
 function toggleLang(){lang=lang==='ja'?'en':'ja';applyLang();}
-applyLang();
-
-function openWin(){win.style.display='block';smenu.style.display='none';}
-let drag=false,ox=0,oy=0;
-bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;drag=true;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};
-onmousemove=e=>{if(!drag)return;win.style.left=(e.clientX-ox)+'px';win.style.top=(e.clientY-oy)+'px';};
-onmouseup=()=>drag=false;
-setInterval(()=>{const d=new Date();clk.textContent=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');},1000);
+const keys=[['ド','C4',262,'a',0],['#','#',277,'w',1],['レ','D4',294,'s',0],['#','#',311,'e',1],['ミ','E4',330,'d',0],['ファ','F4',349,'f',0],['#','#',370,'t',1],['ソ','G4',392,'g',0],['#','#',415,'y',1],['ラ','A4',440,'h',0],['#','#',466,'u',1],['シ','B4',494,'j',0],['ド','C5',523,'k',0],['#','#',554,'o',1],['レ','D5',587,'l',0],['#','#',622,'p',1],['ミ','E5',659,';',0],['ファ','F5',698,':',0],['#','#',740,'[',1],['ソ','G5',784,']',0],['#','#',831,'\\',1],['ラ','A5',880,'z',0],['#','#',932,'x',1],['シ','B5',988,'c',0],['ド','C6',1047,'v',0]],map={};
+keys.forEach(([j,e,f,k,b])=>{const d=document.createElement('div');d.className=b?'b':'w';d.dataset.j=j;d.dataset.e=e;d.innerHTML='<b>'+(lang==='ja'?j:e)+'</b><span>'+k.toUpperCase()+'</span>';if(b)d.style.left=(wi*54-16)+'px';else wi++;d.onmousedown=()=>{play(f,d);clearTimeout(rt);rt=setTimeout(stop,+dur.value);};piano.appendChild(d);map[k]={f,d};});applyLang();
+onkeydown=e=>{const m=map[e.key.toLowerCase()];if(m&&!e.repeat){clearTimeout(rt);play(m.f,m.d);}};onkeyup=e=>{if(map[e.key.toLowerCase()])stop();};
+const slp=ms=>new Promise(r=>setTimeout(r,ms)),hex=b=>'#'+Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+async function cmd(s,a){await dev.sendReport(1,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64,s].concat(a)));await slp(60);}
+async function conn(){try{[dev]=await navigator.hid.requestDevice({filters:[{vendorId:0x057e,productId:0x2007}]});if(!dev)return;await dev.open();dev.oninputreport=e=>{const d=e.data;if(e.reportId===0x30||e.reportId===0x21){const b=d.getUint8(1)>>4;cg=b&1;bl=b>>1;bat.textContent=batD[lang][bl]+(cg?'⚡':'');}if(e.reportId===0x21&&d.getUint8(13)===0x10){const c=hex([d.getUint8(19),d.getUint8(20),d.getUint8(21)]);jcBody.style.background=c;col.textContent=c;}};await cmd(3,[0x30]);await cmd(0x48,[1]);await cmd(0x10,[0x50,0x60,0,0,6]);ok=1;st.textContent=dict[lang].sto;}catch(e){st.textContent=e.message;}}
+function rmb(f,on){if(!dev||!dev.opened)return;if(!on)return dev.sendReport(0x10,new Uint8Array([pkt++&15,0,1,64,64,0,1,64,64]));const a=vol.value/100,ef=Math.round(Math.log2(f/10)*32),hf=(ef-96)*4,lf=ef-64,ea=Math.round(Math.log2(a*8.7)*32),r=[hf&255,((hf>>8)&255)+ea*2,lf+((Math.round(ea/2)+64)>>8),(Math.round(ea/2)+64)&255];dev.sendReport(0x10,new Uint8Array([pkt++&15].concat(r,r)));}
+function play(f,el){clearInterval(tmr);document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(el)el.classList.add('on');rmb(f,1);tmr=setInterval(()=>rmb(f,1),45);}
+function stop(){clearInterval(tmr);document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));rmb(0,0);}
+let dg=0,ox=0,oy=0;bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;dg=1;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};onmousemove=e=>{if(dg){win.style.left=(e.clientX-ox)+'px';win.style.top=(e.clientY-oy)+'px';}};onmouseup=()=>dg=0;
+setInterval(()=>{const d=new Date();clk.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');},1000);
 </script>
 </body>
 </html>
