@@ -3,141 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#dce8f7">
-<title>Yossy OS</title>
+<title>Projects</title>
 <style>
-:root{--glass:rgba(248,251,255,.78);--line:rgba(255,255,255,.72);--ink:#182536;--blue:#1768c5}
-*{box-sizing:border-box}
-body{margin:0;height:100vh;overflow:hidden;font-family:"Segoe UI",Meiryo,sans-serif;color:var(--ink);user-select:none;background:#9ab6d4}
-.wallpaper{position:fixed;inset:0;background:radial-gradient(ellipse at 72% 45%,rgba(255,255,255,.95) 0,rgba(196,224,249,.75) 15%,transparent 38%),radial-gradient(ellipse at 35% 75%,#3987c9 0,transparent 43%),linear-gradient(135deg,#d8e8f7 0%,#78a9d5 48%,#164e91 100%);z-index:-2}
-.wallpaper:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 61%);filter:blur(24px)}
-.desktop{position:absolute;inset:0 0 76px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;flex-wrap:wrap;align-content:flex-start}
-.d-icon{width:86px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#fff;font-size:12px;text-align:center;text-shadow:0 1px 4px #243d59;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:6px}
-.d-icon:hover,.d-icon:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);outline:none}
-.ico{width:38px;height:34px;position:relative;display:grid;place-items:center}
-.folder{width:34px;height:24px;background:linear-gradient(#ffdf82,#e9a928);border:1px solid #b77a19;border-radius:4px;position:relative;box-shadow:0 2px 4px #25384b55}
-.folder:before{content:"";position:absolute;top:-5px;left:2px;width:15px;height:6px;background:#f6cf6a;border:1px solid #b77a19;border-bottom:0;border-radius:3px 3px 0 0}
-.bin{width:23px;height:27px;border:2px solid #eaf4ff;border-top:4px solid #eaf4ff;border-radius:3px 3px 7px 7px;position:relative}
-.bin:before{content:"";position:absolute;top:-8px;left:-5px;width:29px;border-top:3px solid #eaf4ff}
-.window{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:min(760px,92vw);height:min(490px,76vh);background:rgba(250,252,255,.88);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 22px 65px #132d4a55,0 2px 8px #183c5a22;overflow:hidden;display:flex;flex-direction:column;z-index:5}
-.window.hidden{display:none}
-.window.max{inset:0;width:100%;height:calc(100% - 68px);transform:none;border-radius:0}
-.titlebar{height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 17px;background:rgba(255,255,255,.45);cursor:move;border-bottom:1px solid #dce5ef}
-.titletext{font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px}
-.title-actions{display:flex;gap:5px}
-.wbtn{width:32px;height:28px;border:0;border-radius:5px;background:transparent;color:#33465a;font-size:15px;cursor:pointer}
-.wbtn:hover{background:#dce7f3}.wbtn.close:hover{background:#d94b4b;color:white}
-.toolbar{height:48px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #e0e8f1;font-size:12px;color:#53677d}
-.address{background:rgba(255,255,255,.8);border:1px solid #d9e3ee;border-radius:6px;padding:7px 12px;flex:1;color:#34495e}
-.content{padding:22px;display:flex;align-content:flex-start;align-items:flex-start;gap:18px;flex-wrap:wrap;overflow:auto;flex:1;background:rgba(255,255,255,.52)}
-.file{width:104px;height:104px;border:1px solid transparent;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#23364a;font-size:12px}
-.file:hover{background:#e8f2fc;border-color:#c4d9ef}
-.file .folder{width:42px;height:30px}
-.status{height:28px;border-top:1px solid #e0e8f1;padding:6px 18px;font-size:11px;color:#708197}
-.taskbar{position:fixed;bottom:0;left:0;width:100%;height:68px;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(241,247,253,.72);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);border-top:1px solid rgba(255,255,255,.65)}
-.task-inner{display:flex;align-items:center;justify-content:center;gap:7px;height:100%}
-.taskbtn{width:44px;height:44px;border:1px solid transparent;border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer;color:#20384f}
-.taskbtn:hover,.taskbtn.active{background:rgba(255,255,255,.7);border-color:#d7e3ef}
-.startlogo{width:23px;height:23px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;transform:skewY(-5deg)}
-.startlogo i{background:#1682d8}
-.task-symbol{font-size:20px;font-weight:500}
-.tray{position:absolute;right:15px;top:0;height:100%;display:flex;align-items:center;gap:12px;font-size:12px;color:#263d55}
-.clock{text-align:right;line-height:1.35;min-width:58px}
-.lang{border:0;background:transparent;color:#263d55;font-size:11px;cursor:pointer;padding:7px;border-radius:5px}
-.lang:hover{background:#fff9}
-.startmenu{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);width:min(560px,94vw);padding:22px;background:rgba(247,250,255,.88);backdrop-filter:blur(30px);border:1px solid #ffffffd9;border-radius:12px;box-shadow:0 18px 55px #18334b55;z-index:60;display:none}
-.startmenu.show{display:block}
-.search{height:38px;border:1px solid #cbd9e8;background:#fff;border-radius:6px;padding:9px 13px;color:#77899b;font-size:13px;margin-bottom:20px}
-.menu-heading{font-size:13px;font-weight:600;margin:0 0 12px 5px}
-.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pin{border:0;background:transparent;border-radius:8px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#25394d;font-size:11px;cursor:pointer}
-.pin:hover{background:#e5eef8}
-.pin-icon{width:36px;height:36px;border-radius:9px;background:#e1effc;display:grid;place-items:center;color:#1768b5;font-size:19px}
-.menu-footer{display:flex;justify-content:space-between;align-items:center;margin:18px -22px -22px;padding:13px 22px;background:#e9f0f8;border-radius:0 0 12px 12px;font-size:12px}
-.power{border:0;background:transparent;border-radius:6px;padding:7px 10px;cursor:pointer;color:#24384d}.power:hover{background:#d5e2ef}
-.error{position:fixed;z-index:100;top:50%;left:50%;transform:translate(-50%,-50%);width:min(360px,90vw);background:#f8fbff;border:1px solid #d9e4ef;border-radius:10px;box-shadow:0 15px 50px #102a4666;display:none;overflow:hidden}
-.error-head{padding:13px 16px;background:#eaf2fa;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
-.error-body{padding:20px;font-size:13px;line-height:1.6}
-.error-body button{padding:7px 18px;border:1px solid #b9cde0;background:#fff;border-radius:5px;cursor:pointer;margin:8px 5px 0 0}
-.error-body button:hover{background:#eaf3fc}
-.bsod{position:fixed;inset:0;background:#0876c9;color:white;font-family:"Segoe UI",sans-serif;padding:12vh 12vw;font-size:18px;line-height:1.7;display:none;z-index:999;cursor:pointer}
-.bsod h1{font-size:70px;font-weight:300;margin:0}
-@media(max-width:600px){.desktop{padding:12px;gap:8px}.window{top:4%;height:80vh}.tray{right:7px;gap:3px}.taskbar{height:62px}.taskbtn{width:39px}.startmenu{bottom:70px}.bsod{padding:8vh 8vw}.bsod h1{font-size:52px}}
+  *{box-sizing:border-box}
+  body{background:#3a6ea5;font-family:"MS PGothic",Tahoma,sans-serif;margin:0;height:100vh;overflow:hidden;user-select:none}
+  .desk{padding:20px;display:flex;flex-direction:column;gap:20px}
+  .d-icon{width:76px;text-align:center;color:#fff;font-size:12px;cursor:pointer;text-shadow:1px 1px 2px #000}
+  .folder{width:46px;height:34px;background:linear-gradient(180deg,#ffe680,#f5b800);border:1px solid #b8860b;border-radius:2px 6px 2px 2px;margin:0 auto 5px;position:relative;box-shadow:1px 1px 2px rgba(0,0,0,.3)}
+  .folder::before{content:"";position:absolute;top:-5px;left:-1px;width:18px;height:5px;background:#ffe680;border:1px solid #b8860b;border-bottom:none;border-radius:3px 3px 0 0}
+  .trash{width:36px;height:40px;background:linear-gradient(90deg,#e0e0e0,#fff,#b0b0b0);border:1px solid #555;border-radius:2px 2px 6px 6px;margin:0 auto 5px;position:relative}
+  .trash::before{content:"";position:absolute;top:-4px;left:-3px;width:40px;height:4px;background:#999;border:1px solid #444}
+  .win{position:absolute;top:40px;left:calc(50% - 330px);width:92%;max-width:660px;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.45)}
+  .win.max{top:0!important;left:0!important;width:100%!important;max-width:100%!important;height:calc(100vh - 30px)!important;border-radius:0}
+  .title{background:linear-gradient(180deg,#0997ff,#0053ee 15%,#0050ee 85%,#06f);color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;text-shadow:1px 1px #000;cursor:move}
+  .wbtns{display:flex;gap:3px}
+  .wbtn{background:#0054e3;color:#fff;border:1px solid #fff;width:20px;height:20px;text-align:center;line-height:17px;border-radius:3px;font-size:12px;cursor:pointer}
+  .wbtn.x{background:#d7432e}
+  .addr{background:#ece9d8;padding:5px 8px;border-bottom:1px solid #aca899;display:flex;align-items:center;gap:6px;font-size:12px}
+  .addr-box{flex:1;background:#fff;border:1px solid #7f9db9;padding:3px 6px}
+  .content{background:#fff;height:290px;padding:20px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:24px}
+  .win.max .content{height:calc(100% - 62px)}
+  .item{width:92px;text-align:center;text-decoration:none;color:#000;font-size:12px;padding:6px;border:1px solid transparent;border-radius:3px}
+  .item:hover{background:#eef4ff;border-color:#99c2ff}
+  .taskbar{position:fixed;bottom:0;left:0;width:100%;height:30px;background:linear-gradient(180deg,#3168d5,#4993e6 10%,#235cdc 20%,#1f52c9 90%,#1941a5);display:flex;align-items:center;justify-content:space-between;z-index:90}
+  .start{height:30px;background:linear-gradient(180deg,#3c9e3c,#2d882d 15%,#227422 85%,#195c19);color:#fff;font-weight:bold;font-style:italic;font-size:14px;padding:0 16px 0 12px;border-radius:0 12px 12px 0;display:flex;align-items:center;cursor:pointer;text-shadow:1px 1px 1px #000}
+  .t-tab{background:#1c4cb8;color:#fff;font-size:12px;padding:4px 12px;border-radius:3px;border:1px solid #5787eb;cursor:pointer;margin-left:8px}
+  .tray{height:30px;background:#0f8dea;border-left:1px solid #1042af;color:#fff;font-size:12px;padding:0 10px;display:flex;align-items:center;gap:8px}
+  .langbtn{background:#fff;color:#0054e3;border:none;border-radius:3px;font-weight:bold;font-size:11px;padding:2px 6px;cursor:pointer}
+  .smenu{position:fixed;bottom:30px;left:0;width:240px;background:#fff;border:2px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:3px -3px 10px rgba(0,0,0,.4);display:none;z-index:95}
+  .smenu-h{background:linear-gradient(180deg,#0997ff,#0053ee);color:#fff;font-weight:bold;padding:10px;font-size:14px}
+  .smenu-b{padding:6px}
+  .sitem{display:block;padding:8px 10px;color:#000;text-decoration:none;font-size:13px;cursor:pointer;border-radius:3px}
+  .sitem:hover{background:#2f71cd;color:#fff}
+  .smenu-f{background:#3c7fb1;padding:6px;text-align:right}
+  .offbtn{background:#d7432e;color:#fff;border:1px solid #fff;padding:4px 10px;font-size:12px;border-radius:3px;cursor:pointer}
+  .err{position:fixed;top:35%;left:calc(50% - 160px);width:320px;background:#ece9d8;border:3px solid #0054e3;border-radius:6px 6px 0 0;box-shadow:4px 4px 15px rgba(0,0,0,.6);display:none;z-index:100}
+  .bsod{position:fixed;inset:0;background:#0000aa;color:#fff;font-family:"Courier New",monospace;padding:40px 24px;font-size:15px;line-height:1.6;display:none;z-index:999;cursor:pointer}
+  @media(max-width:700px){.win{left:4%}}
 </style>
 </head>
 <body>
-<div class="wallpaper"></div>
-<div class="desktop">
-  <div class="d-icon" tabindex="0" onclick="openProjects()" onkeydown="if(event.key==='Enter')openProjects()"><div class="ico"><div class="folder"></div></div><span data-t="projects">プロジェクト</span></div>
-  <div class="d-icon" tabindex="0" onclick="alert(lang==='ja'?'ごみ箱は空です。':'Recycle Bin is empty.')" onkeydown="if(event.key==='Enter')alert('Recycle Bin is empty.')"><div class="ico"><div class="bin"></div></div><span data-t="recycle">ごみ箱</span></div>
+
+<div class="desk">
+  <div class="d-icon" onclick="openWin()"><div class="folder"></div><div data-t="proj">プロジェクト</div></div>
+  <div class="d-icon" onclick="alert(lang==='ja'?'ごみ箱は空です。':'Recycle Bin is empty.')"><div class="trash"></div><div data-t="trash">ごみ箱</div></div>
 </div>
 
-<section class="window" id="win" aria-label="Projects window">
-  <header class="titlebar" id="bar">
-    <div class="titletext"><div class="folder"></div><span data-t="projects">プロジェクト</span></div>
-    <div class="title-actions">
-      <button class="wbtn" aria-label="Minimize" onclick="hideProjects()">—</button>
-      <button class="wbtn" aria-label="Maximize" onclick="document.getElementById('win').classList.toggle('max')">□</button>
-      <button class="wbtn close" aria-label="Close" onclick="document.getElementById('err').style.display='block'">×</button>
+<div class="win" id="win">
+  <div class="title" id="bar">
+    <span data-t="proj">プロジェクト</span>
+    <div class="wbtns">
+      <div class="wbtn" onclick="win.style.display='none'">_</div>
+      <div class="wbtn" onclick="win.classList.toggle('max')">□</div>
+      <div class="wbtn x" onclick="err.style.display='block'">×</div>
     </div>
-  </header>
-  <div class="toolbar"><span data-t="address">アドレス</span><div class="address">Home / Projects</div><span>↻</span></div>
-  <div class="content">
-    <a class="file" href="joycon/"><div class="folder"></div><span>joycon</span></a>
   </div>
-  <div class="status" data-t="status">1 個の項目</div>
-</section>
-
-<section class="error" id="err">
-  <div class="error-head"><span>File Explorer</span><button class="wbtn close" onclick="document.getElementById('err').style.display='none'">×</button></div>
-  <div class="error-body"><p data-t="errmsg">プロジェクトを終了しますか？</p><button onclick="document.getElementById('err').style.display='none';document.getElementById('bsod').style.display='block'" data-t="force">強制終了</button><button onclick="document.getElementById('err').style.display='none'" data-t="cancel">キャンセル</button></div>
-</section>
-
-<div class="bsod" id="bsod" onclick="document.getElementById('bsod').style.display='none';openProjects()">
-  <h1>:(</h1><p data-t="bsodmsg">問題が発生したため、PCを再起動する必要があります。</p><p>STOP CODE: PROJECTS_SYSTEM_ERROR</p><p style="font-size:13px;margin-top:40px">Click anywhere to restart</p>
+  <div class="addr"><span data-t="addr">アドレス(D)</span><div class="addr-box" data-t="path">C:\プロジェクト</div></div>
+  <div class="content">
+    <a class="item" href="joycon/">
+      <div class="folder"></div>
+      <div>joycon</div>
+    </a>
+  </div>
 </div>
 
-<section class="startmenu" id="startmenu">
-  <div class="search" data-t="search">検索するには、ここに入力します</div>
-  <h3 class="menu-heading" data-t="pinned">ピン留め済み</h3>
-  <div class="pins">
-    <button class="pin" onclick="openProjects()"><span class="pin-icon">▰</span><span data-t="projects">プロジェクト</span></button>
-    <a class="pin" href="joycon/" style="text-decoration:none"><span class="pin-icon">⌘</span><span>joycon</span></a>
-    <button class="pin" onclick="openProjects()"><span class="pin-icon">▤</span><span data-t="explorer">エクスプローラー</span></button>
-    <button class="pin" onclick="showAbout()"><span class="pin-icon">i</span><span data-t="about">このサイトについて</span></button>
+<div class="err" id="err">
+  <div class="title" style="cursor:default"><span>explorer.exe - Error</span><div class="wbtn x" onclick="err.style.display='none'">×</div></div>
+  <div style="padding:18px;font-size:13px;text-align:center">
+    <p style="margin:0 0 16px" data-t="errmsg">⚠️ プロジェクトを終了するとシステムが不安定になる可能性があります。</p>
+    <button onclick="err.style.display='none';bsod.style.display='block'" style="padding:4px 18px;margin-right:8px" data-t="force">強制終了</button>
+    <button onclick="err.style.display='none'" style="padding:4px 18px" data-t="cancel">キャンセル</button>
   </div>
-  <div class="menu-footer"><span>Yossy</span><button class="power" onclick="document.getElementById('startmenu').classList.remove('show');document.getElementById('err').style.display='block'" data-t="power">電源</button></div>
-</section>
+</div>
 
-<footer class="taskbar">
-  <div class="task-inner">
-    <button class="taskbtn" aria-label="Start" onclick="toggleStart()"><span class="startlogo"><i></i><i></i><i></i><i></i></span></button>
-    <button class="taskbtn" aria-label="Search" onclick="toggleStart()"><span class="task-symbol">⌕</span></button>
-    <button class="taskbtn active" aria-label="Projects" onclick="openProjects()"><span class="folder"></span></button>
+<div class="bsod" id="bsod" onclick="bsod.style.display='none';openWin()">
+  <p>A problem has been detected and Windows has been shut down to prevent damage to your computer.</p>
+  <p>DRIVER_IRQL_NOT_LESS_OR_EQUAL (joycon.sys)</p>
+  <p>*** STOP: 0x000000D1 (0x00000000, 0x00000002, 0x00000000, 0xF86B5A89)</p>
+  <br>
+  <p style="background:#fff;color:#0000aa;display:inline-block;padding:2px 8px;font-weight:bold">Click screen to reboot...</p>
+</div>
+
+<div class="smenu" id="smenu">
+  <div class="smenu-h">Windows XP</div>
+  <div class="smenu-b">
+    <a class="sitem" href="joycon/" data-t="openjc">📁 joycon フォルダを開く</a>
+    <div class="sitem" onclick="openWin();smenu.style.display='none'" data-t="showp">📁 プロジェクトを表示</div>
   </div>
-  <div class="tray"><button class="lang" onclick="toggleLang()">JP / EN</button><div class="clock"><div id="clk">00:00</div><div id="date"></div></div></div>
-</footer>
+  <div class="smenu-f">
+    <button class="offbtn" onclick="smenu.style.display='none';bsod.style.display='block'" data-t="off">終了オプション</button>
+  </div>
+</div>
+
+<div class="taskbar">
+  <div style="display:flex;align-items:center">
+    <div class="start" onclick="smenu.style.display=smenu.style.display==='block'?'none':'block'" data-t="start">スタート</div>
+    <div class="t-tab" onclick="openWin()" data-t="proj">プロジェクト</div>
+  </div>
+  <div class="tray">
+    <button class="langbtn" onclick="toggleLang()">JP / EN</button>
+    <span id="clk">00:00</span>
+  </div>
+</div>
 
 <script>
 const dict={
- ja:{projects:'プロジェクト',recycle:'ごみ箱',address:'アドレス',status:'1 個の項目',errmsg:'プロジェクトを終了しますか？',force:'強制終了',cancel:'キャンセル',search:'検索するには、ここに入力します',pinned:'ピン留め済み',explorer:'エクスプローラー',about:'このサイトについて',power:'電源',bsodmsg:'問題が発生したため、PCを再起動する必要があります。'},
- en:{projects:'Projects',recycle:'Recycle Bin',address:'Address',status:'1 item',errmsg:'Do you want to close Projects?',force:'End task',cancel:'Cancel',search:'Type here to search',pinned:'Pinned',explorer:'File Explorer',about:'About this site',power:'Power',bsodmsg:'Your PC ran into a problem and needs to restart.'}
+  ja:{proj:'プロジェクト',trash:'ごみ箱',addr:'アドレス(D)',path:'C:\\プロジェクト',errmsg:'⚠️ プロジェクトを終了するとシステムが不安定になる可能性があります。',force:'強制終了',cancel:'キャンセル',openjc:'📁 joycon フォルダを開く',showp:'📁 プロジェクトを表示',off:'終了オプション',start:'スタート'},
+  en:{proj:'Projects',trash:'Recycle Bin',addr:'Address(D)',path:'C:\\Projects',errmsg:'⚠️ Closing Projects may cause system instability.',force:'End Now',cancel:'Cancel',openjc:'📁 Open joycon folder',showp:'📁 Show Projects',off:'Turn Off Computer',start:'start'}
 };
-let lang=navigator.language.toLowerCase().startsWith('ja')?'ja':'en';
-function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(dict[lang][k])e.textContent=dict[lang][k];});}
+let lang=navigator.language.startsWith('ja')?'ja':'en';
+function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=dict[lang][e.dataset.t]);}
 function toggleLang(){lang=lang==='ja'?'en':'ja';applyLang();}
-function openProjects(){document.getElementById('win').classList.remove('hidden');document.getElementById('startmenu').classList.remove('show');}
-function hideProjects(){document.getElementById('win').classList.add('hidden');}
-function toggleStart(){document.getElementById('startmenu').classList.toggle('show');}
-function showAbout(){alert(lang==='ja'?'Yossyが作ったブラウザ上のデスクトップです。プロジェクトはそのまま利用できます。':'A browser desktop created by Yossy. Your projects are still here.');}
-document.addEventListener('click',e=>{if(!e.target.closest('#startmenu')&&!e.target.closest('.task-inner'))document.getElementById('startmenu').classList.remove('show');});
-const bar=document.getElementById('bar'),win=document.getElementById('win');
+applyLang();
+
+function openWin(){win.style.display='block';smenu.style.display='none';}
 let drag=false,ox=0,oy=0;
-bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||win.classList.contains('max'))return;drag=true;bar.setPointerCapture(e.pointerId);ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;});
-bar.addEventListener('pointermove',e=>{if(!drag)return;win.style.left=(e.clientX-ox+win.offsetWidth/2)+'px';win.style.top=(e.clientY-oy)+'px';win.style.transform='translateX(-50%)';});
-bar.addEventListener('pointerup',()=>drag=false);
-function tick(){const d=new Date();document.getElementById('clk').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString(lang==='ja'?'ja-JP':'en-US');}
-applyLang();tick();setInterval(tick,1000);
+bar.onmousedown=e=>{if(e.target.classList.contains('wbtn')||win.classList.contains('max'))return;drag=true;ox=e.clientX-win.offsetLeft;oy=e.clientY-win.offsetTop;};
+onmousemove=e=>{if(!drag)return;win.style.left=(e.clientX-ox)+'px';win.style.top=(e.clientY-oy)+'px';};
+onmouseup=()=>drag=false;
+setInterval(()=>{const d=new Date();clk.textContent=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');},1000);
 </script>
 </body>
 </html>
